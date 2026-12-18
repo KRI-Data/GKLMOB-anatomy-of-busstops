@@ -22,8 +22,17 @@ colormap = cm.LinearColormap(
 m = folium.Map(
     location=[df['final_lat'].mean(), df['final_lon'].mean()],
     zoom_start=12,
-    tiles="CartoDB Positron"
+    tiles=None,
+    control_scale=True
 )
+
+# --- CARTO basemap with API key ---
+folium.TileLayer(
+    tiles="https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=cb1_5roa_1_b01375f93edb91eb4a9acfe9",
+    attr="© OpenStreetMap contributors, © CARTO",
+    name="CartoDB Positron",
+    max_zoom=20
+).add_to(m)
 
 # --- Add CircleMarkers ---
 for _, row in df.iterrows():
