@@ -3,6 +3,8 @@ import folium
 import branca.colormap as cm
 import os
 
+from carto_vector_basemap import CartoVectorBasemap
+
 """ Script to create a point map of bus stop quality scores """
 
 # --- Load your data ---
@@ -26,13 +28,8 @@ m = folium.Map(
     control_scale=True
 )
 
-# --- CARTO basemap with API key ---
-folium.TileLayer(
-    tiles="https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=cb1_5roa_1_b01375f93edb91eb4a9acfe9",
-    attr="© OpenStreetMap contributors, © CARTO",
-    name="CartoDB Positron",
-    max_zoom=20
-).add_to(m)
+# --- CARTO Positron basemap (vector, no API key) ---
+CartoVectorBasemap().add_to(m)
 
 # --- Add CircleMarkers ---
 for _, row in df.iterrows():
